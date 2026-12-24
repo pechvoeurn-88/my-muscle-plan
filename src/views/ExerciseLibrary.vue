@@ -488,11 +488,15 @@ function closeExercise() {
 </template>
 
 <style scoped>
+
 .exercise-library {
   width: 100%;
 }
 
-/* TOOLBAR */
+/* ================================
+   TOOLBAR
+================================ */
+
 .library-toolbar {
   display: flex;
   gap: 12px;
@@ -559,7 +563,10 @@ function closeExercise() {
   color: white;
 }
 
-/* RESULTS */
+/* ================================
+   RESULTS
+================================ */
+
 .results-line {
   display: flex;
   justify-content: space-between;
@@ -581,7 +588,10 @@ function closeExercise() {
   font-size: 13px;
 }
 
-/* GRID */
+/* ================================
+   EXERCISE GRID
+================================ */
+
 .library-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -609,7 +619,10 @@ function closeExercise() {
   color: white;
 }
 
-/* EMPTY STATE */
+/* ================================
+   EMPTY STATE
+================================ */
+
 .empty-state {
   padding: 70px 20px;
   text-align: center;
@@ -625,39 +638,64 @@ function closeExercise() {
   margin-bottom: 20px;
 }
 
-/* POPUP BACKDROP */
+/* ================================
+   POPUP BACKDROP
+================================ */
+
 .modal-backdrop {
   position: fixed;
   inset: 0;
   z-index: 9999;
+
   display: flex;
   justify-content: center;
   align-items: center;
+
   padding: 12px;
+
   background: rgba(0, 0, 0, 0.84);
   backdrop-filter: blur(9px);
+
   overflow: hidden;
 }
 
-/* POPUP CARD - NO SCROLLBAR */
+/* ================================
+   POPUP CARD
+   FIXED - NO SCROLLING
+================================ */
+
 .instruction-modal {
   position: relative;
+
+  display: flex;
+  flex-direction: column;
+
   width: min(100%, 510px);
-  max-height: 94vh;
-  max-height: 94svh;
-  overflow-y: auto;
+  max-height: calc(100dvh - 24px);
+
+  overflow: hidden;
+
   background: #19251d;
   border: 1px solid #344635;
   border-radius: 18px;
+
   color: white;
+
   box-shadow: 0 25px 80px rgba(0, 0, 0, 0.5);
 }
+
+/* ================================
+   MODAL HEADER
+================================ */
 
 .modal-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 16px 20px 12px;
+
+  flex-shrink: 0;
+
+  padding: 12px 20px 10px;
   padding-right: 60px;
 }
 
@@ -667,19 +705,28 @@ function closeExercise() {
   letter-spacing: 1px;
 }
 
+/* ================================
+   CLOSE BUTTON
+================================ */
+
 .modal-close {
   position: absolute;
-  top: 12px;
-  right: 12px;
+  top: 10px;
+  right: 10px;
   z-index: 5;
+
   display: grid;
   place-items: center;
+
   width: 36px;
   height: 36px;
+
   border-radius: 10px;
   border: 1px solid #40513e;
+
   background: #253329;
   color: white;
+
   cursor: pointer;
   transition: 0.2s;
 }
@@ -689,10 +736,14 @@ function closeExercise() {
   color: #101411;
 }
 
-/* IMAGE */
+/* ================================
+   IMAGE
+================================ */
+
 .modal-image {
   width: 100%;
   height: clamp(110px, 23vh, 190px);
+
   overflow: hidden;
   background: #202b22;
 }
@@ -703,11 +754,19 @@ function closeExercise() {
   object-fit: cover;
 }
 
-/* VIDEO PLAYER */
+/* ================================
+   YOUTUBE VIDEO PLAYER
+================================ */
+
 .modal-video-wrap {
+  position: relative;
+
   width: 100%;
   aspect-ratio: 16 / 9;
-  min-height: 180px;
+
+  max-height: 32vh;
+  flex-shrink: 1;
+
   background: #080d09;
   overflow: hidden;
 }
@@ -715,86 +774,129 @@ function closeExercise() {
 .exercise-video,
 .video-placeholder-image {
   display: block;
+
   width: 100%;
   height: 100%;
-  min-height: 180px;
+
+  min-height: 0;
+
   border: 0;
   object-fit: cover;
 }
 
 .video-state {
-  min-height: 180px;
-  height: 100%;
+  position: absolute;
+  inset: 0;
+
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+
   gap: 12px;
-  padding: 20px;
+  padding: 15px;
+
   color: #c7d3c2;
   text-align: center;
   font-size: 13px;
 }
 
+.video-state p {
+  margin: 0;
+}
+
+/* Loading animation */
+
 .video-spinner {
   width: 30px;
   height: 30px;
+
   border: 3px solid #40513e;
   border-top-color: #a3e635;
+
   border-radius: 50%;
+
   animation: video-spin 0.8s linear infinite;
 }
 
 @keyframes video-spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
-.video-error p { color: #e3c5b8; }
+/* Video error */
+
+.video-error p {
+  color: #e3c5b8;
+}
 
 .video-retry {
   padding: 8px 14px;
+
   border: 1px solid #718b50;
   border-radius: 8px;
+
   background: #29382c;
   color: #d7f4a5;
+
   cursor: pointer;
 }
 
-/* CONTENT */
+/* ================================
+   MODAL CONTENT
+================================ */
+
 .modal-content {
-  padding: 16px 20px 18px;
+  padding: 13px 20px 16px;
+
+  flex-shrink: 1;
+  min-height: 0;
+
+  overflow: hidden;
 }
 
 .modal-content h2 {
   font-size: 24px;
   line-height: 1.2;
+
   margin: 0 0 5px;
 }
 
 .modal-subtitle {
   color: #a3e635;
   font-size: 12px;
-  margin-bottom: 13px;
+
+  margin: 0 0 12px;
 }
 
-/* STATS */
+/* ================================
+   STATS
+================================ */
+
 .modal-stats {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
   gap: 8px;
-  margin-bottom: 13px;
+  margin-bottom: 12px;
 }
 
 .stat-card {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+
   gap: 4px;
   padding: 10px;
+
   background: #111a14;
   border: 1px solid #2e3d30;
   border-radius: 10px;
+
   color: #a3e635;
+
+  min-width: 0;
 }
 
 .stat-label {
@@ -808,34 +910,44 @@ function closeExercise() {
   word-break: break-word;
 }
 
-/* DESCRIPTION */
+/* ================================
+   DESCRIPTION
+================================ */
+
 .modal-description {
-  padding: 12px 14px;
+  padding: 11px 14px;
+
   background: #111a14;
   border: 1px solid #2e3d30;
   border-radius: 10px;
-  margin-bottom: 13px;
+
+  margin-bottom: 12px;
 }
 
 .modal-description h3 {
   color: #a3e635;
   font-size: 13px;
-  margin-bottom: 6px;
+  margin: 0 0 6px;
 }
 
 .modal-description p {
   color: #bdcabb;
   font-size: 12px;
-  line-height: 1.55;
+  line-height: 1.45;
 
-  /* Keep instructions compact so the popup fits */
+  margin: 0;
+
   display: -webkit-box;
-  -webkit-line-clamp: 3;
+  -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
+
   overflow: hidden;
 }
 
-/* ACTIONS */
+/* ================================
+   ACTION BUTTONS
+================================ */
+
 .modal-actions {
   display: flex;
   gap: 9px;
@@ -843,18 +955,22 @@ function closeExercise() {
 
 .modal-action {
   flex: 1;
+
   display: flex;
   justify-content: center;
   align-items: center;
+
   padding: 11px;
   font-size: 12px;
 }
 
 .modal-done-btn {
   padding: 11px 18px;
+
   background: transparent;
   border: 1px solid #40513e;
   border-radius: 9px;
+
   color: #c5d1c1;
   cursor: pointer;
 }
@@ -863,7 +979,10 @@ function closeExercise() {
   background: #253329;
 }
 
-/* TRANSITION */
+/* ================================
+   MODAL TRANSITION
+================================ */
+
 .modal-enter-active,
 .modal-leave-active {
   transition: opacity 0.25s ease;
@@ -884,14 +1003,22 @@ function closeExercise() {
   transform: translateY(15px) scale(0.97);
 }
 
-/* RESPONSIVE */
+/* ================================
+   RESPONSIVE TABLET
+================================ */
+
 @media (max-width: 900px) {
   .library-grid {
     grid-template-columns: 1fr;
   }
 }
 
+/* ================================
+   RESPONSIVE MOBILE
+================================ */
+
 @media (max-width: 600px) {
+
   .library-toolbar {
     flex-direction: column;
   }
@@ -903,27 +1030,23 @@ function closeExercise() {
 
   .instruction-modal {
     width: 100%;
-    max-height: 94svh;
+    max-height: calc(100dvh - 24px);
+
     border-radius: 15px;
+    overflow: hidden;
   }
 
   .modal-header {
-    padding: 13px 16px 10px;
+    padding: 10px 16px;
     padding-right: 55px;
   }
 
   .modal-video-wrap {
-    min-height: 150px;
-  }
-
-  .exercise-video,
-  .video-placeholder-image,
-  .video-state {
-    min-height: 150px;
+    max-height: 28vh;
   }
 
   .modal-content {
-    padding: 12px 16px 14px;
+    padding: 10px 16px 12px;
   }
 
   .modal-content h2 {
@@ -939,12 +1062,52 @@ function closeExercise() {
   }
 
   .modal-description {
-    padding: 10px;
+    padding: 9px 10px;
   }
 
   .modal-done-btn {
     padding: 10px 13px;
   }
 }
+
+/* ================================
+   SHORT SCREENS
+================================ */
+
+@media (max-height: 650px) {
+  .instruction-modal {
+    max-height: calc(100dvh - 16px);
+  }
+
+  .modal-header {
+    padding-top: 7px;
+    padding-bottom: 7px;
+  }
+
+  .modal-video-wrap {
+    max-height: 27vh;
+  }
+
+  .modal-content {
+    padding-top: 8px;
+    padding-bottom: 9px;
+  }
+
+  .modal-content h2 {
+    font-size: 20px;
+  }
+
+  .modal-subtitle {
+    margin-bottom: 7px;
+  }
+
+  .modal-stats {
+    margin-bottom: 7px;
+  }
+
+  .modal-description {
+    margin-bottom: 7px;
+  }
+}
+
 </style>
-```
